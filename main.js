@@ -4,13 +4,15 @@ const numeroContacto = document.querySelectorAll('.numeroContacto');
 
 buscador.addEventListener("input", () =>{
 
-  nombreContacto.forEach(nombre => {
+  nombreContacto.forEach(contactoNL => {
     const texto = buscador.value;
-    if(texto == nombreContacto){
-      console.log(`Si: ${nombreContacto}`);
+    const contacto = contactoNL.textContent.split(" ");
+
+    if(contacto[0].startsWith(texto) || contacto[1].startsWith(texto) ){
+      contactoNL.style.display = "flex";
     }
     else{
-      console.log(`No: ${nombreContacto}`);
+      contactoNL.style.display = "none";
     }
   })
 });
